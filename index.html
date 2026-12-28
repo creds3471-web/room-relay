@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お部屋へ移動中…</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 3em 1em; color: #444; }
+</style>
+</head>
+<body>
+<p id="msg">お部屋へ移動中…</p>
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
+  if (ok) {
+    setTimeout(function () { location.href = 'hatch://thread/' + t; }, 600);
+  } else {
+    document.getElementById('msg').textContent = 'リンクが正しくありません。';
+  }
+})();
+</script>
+</body>
+</html>
