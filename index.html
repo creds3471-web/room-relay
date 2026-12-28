@@ -11,11 +11,17 @@
     background: #e86a92; color: #fff; font-size: 1.1em; font-weight: bold;
     border-radius: 999px; text-decoration: none;
   }
+  a.test {
+    display: inline-block; margin-top: 2.5em; padding: 0.7em 1.6em;
+    background: #eee; color: #555; font-size: 0.95em;
+    border-radius: 999px; text-decoration: none; border: 1px solid #ccc;
+  }
 </style>
 </head>
 <body>
 <p id="msg">お部屋へ移動中…</p>
 <p id="wrap" style="display:none"><a class="btn" id="go" href="#">タップして お部屋へ移動</a></p>
+<p><a class="test" href="hatch://search">テスト用: アプリの検索を開く</a></p>
 <script>
 (function () {
   var t = new URLSearchParams(location.search).get('t') || '';
